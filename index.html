@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Cardápio · Pizzaria Ponto Certo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --red: #C0392B;
+    --red-dark: #922B21;
+    --red-light: #F5E0DD;
+    --gold: #D4AC0D;
+    --gold-light: #FBF5E3;
+    --gold-dark: #9A7D0A;
+    /* FUNDO PRINCIPAL - tom mais escuro / terroso (resolve o "branco muito claro") */
+    --cream-dark: #E7DFD4;
+    --card-bg: #FFFCF8;
+    --dark: #1E1B16;
+    --gray: #4E4B45;
+    --light-gray: #EFEBE5;
+    --white: #FFFFFF;
+    --shadow: 0 10px 28px -8px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.04);
+    --shadow-sm: 0 3px 12px rgba(0,0,0,0.08);
+    --radius: 20px;
+    --radius-card: 18px;
+  }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream-dark);
+    color: var(--dark);
+    min-height: 100vh;
+    line-height: 1.4;
+  }
+
+  /* SCROLL suave + offset pra sticky nav */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 75px;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, var(--red-dark) 0%, #7E241A 100%);
+    color: white;
+    text-align: center;
+    padding: 48px 24px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: -60px;
+    width: 220px; height: 220px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -40px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+  .hero-icon {
+    width: 70px; height: 70px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 3.5rem);
+    font-weight: 900;
+    letter-spacing: -1px;
+    line-height: 1.05;
+  }
+  .hero h1 span {
+    color: var(--gold);
+    text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+  }
+  .hero-sub {
+    font-size: 1rem;
+    font-weight: 600;
+    opacity: 0.85;
+    margin-top: 8px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  .hero-instagram {
+    margin-top: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(2px);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 40px;
+    padding: 6px 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: white;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .hero-instagram:hover { background: rgba(255,255,255,0.22); transform: scale(0.97);}
+  .hero-badges {
+    margin-top: 24px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .badge {
+    background: var(--gold);
+    color: #5a3e00;
+    border-radius: 40px;
+    padding: 6px 20px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+  .badge.red {
+    background: rgba(0,0,0,0.35);
+    color: white;
+    border: 1.5px solid rgba(255,255,255,0.4);
+  }
+
+  /* NAV */
+  .nav {
+    background: var(--card-bg);
+    border-bottom: 3px solid var(--red);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  }
+  .nav::-webkit-scrollbar { height: 4px; background: #e2dcd2; }
+  .nav::-webkit-scrollbar-thumb { background: var(--red); border-radius: 10px; }
+  .nav a {
+    flex: none;
+    padding: 16px 20px;
+    font-size: 0.85rem;
+    font-weight: 800;
+    text-decoration: none;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .nav a:hover, .nav a.active {
+    color: var(--red);
+    border-bottom-color: var(--red);
+    background: rgba(192,57,43,0.04);
+  }
+
+  /* MAIN */
+  .main { 
+    max-width: 1100px; 
+    margin: 0 auto; 
+    padding: 32px 20px 64px; 
+  }
+
+  /* SECTION TITLES */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 48px 0 24px;
+    flex-wrap: wrap;
+  }
+  .section-header:first-child { margin-top: 0; }
+  .section-icon {
+    width: 54px; height: 54px;
+    border-radius: 18px;
+    background: var(--red);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 26px;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-sm);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--red-dark);
+    line-height: 1.2;
+  }
+  .section-subtitle {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-top: 4px;
+  }
+  .divider {
+    flex: 1;
+    height: 2px;
+    background: linear-gradient(90deg, var(--red) 0%, #d9cfbf 100%);
+  }
+
+  /* SIZE LEGEND */
+  .size-legend {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .size-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--card-bg);
+    border: 1.5px solid var(--red);
+    border-radius: 60px;
+    padding: 6px 18px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: var(--shadow-sm);
+  }
+  .size-pill .tag {
+    background: var(--red);
+    color: white;
+    border-radius: 30px;
+    padding: 3px 12px;
+    font-size: 0.78rem;
+    font-weight: 800;
+  }
+
+  /* PIZZA GRID */
+  .pizza-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 22px;
+  }
+  .pizza-card {
+    background: var(--card-bg);
+    border-radius: var(--radius-card);
+    border: 1px solid #EADFCB;
+    padding: 20px;
+    transition: all 0.25s ease;
+    position: relative;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .pizza-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow);
+    border-color: var(--red);
+  }
+  .pizza-card.featured {
+    border-left: 6px solid var(--gold);
+    border-right: 1px solid #f3e4c9;
+    background: #FFFBF2;
+  }
+  .pizza-card.featured::before {
+    content: '⭐ ESPECIAL';
+    position: absolute;
+    top: -12px; right: 18px;
+    background: var(--gold);
+    color: #442f00;
+    font-size: 0.7rem;
+    font-weight: 900;
+    padding: 4px 14px;
+    border-radius: 30px;
+    letter-spacing: 0.6px;
+  }
+  .pizza-card.doce {
+    border-left: 6px solid #c471a0;
+    background: #FFF9FB;
+  }
+  .pizza-card.doce::before {
+    content: '🍫 DOCE';
+    position: absolute;
+    top: -12px; right: 18px;
+    background: #c471a0;
+    color: white;
+    font-size: 0.7rem;
+    font-weight: 800;
+    padding: 4px 14px;
+    border-radius: 30px;
+  }
+  .pizza-name {
+    font-size: 1.12rem;
+    font-weight: 800;
+    color: var(--red-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .pizza-ingredients {
+    font-size: 0.8rem;
+    color: var(--gray);
+    line-height: 1.45;
+    margin-bottom: 18px;
+    font-weight: 600;
+  }
+  .pizza-prices {
+    display: flex;
+    gap: 12px;
+    margin-top: auto;
+  }
+  .price-tag {
+    flex: 1;
+    text-align: center;
+    background: var(--light-gray);
+    border-radius: 14px;
+    padding: 8px 4px;
+    transition: background 0.1s;
+  }
+  .price-tag .size-label {
+    font-size: 0.7rem;
+    font-weight: 800;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .price-tag .price {
+    font-size: 1.05rem;
+    font-weight: 800;
+    color: var(--red);
+  }
+  .pizza-card.featured .price-tag { background: #FAF0DA; }
+  .pizza-card.doce .price-tag { background: #F8EDF2; }
+  .pizza-card.doce .price-tag .price { color: #b35183; }
+
+  /* MEIO A MEIO */
+  .meio-card {
+    background: var(--red);
+    color: white;
+    border-radius: 28px;
+    padding: 28px 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    box-shadow: var(--shadow);
+  }
+  .meio-icon { font-size: 54px; flex-shrink: 0; filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.2));}
+  .meio-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .meio-info p { font-size: 0.9rem; opacity: 0.92; font-weight: 600; }
+  .meio-prices {
+    margin-left: auto;
+    text-align: center;
+    flex-shrink: 0;
+    background: rgba(0,0,0,0.15);
+    padding: 12px 20px;
+    border-radius: 44px;
+  }
+  .meio-prices .big-price {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .meio-prices .small-text { font-size: 0.8rem; opacity: 0.85; font-weight: 700;}
+
+  /* ADICIONAIS */
+  .adicionais-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+  .adicional-item {
+    background: var(--card-bg);
+    border: 1px solid #E1D5C4;
+    border-radius: 60px;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .adicional-item .name { color: var(--dark); }
+  .adicional-item .add-price { color: var(--red); font-size: 1rem; font-weight: 800; }
+
+  /* BORDAS */
+  .bordas-section {
+    background: var(--card-bg);
+    border: 1px solid #EADFCB;
+    border-radius: 28px;
+    padding: 24px 28px;
+    margin-bottom: 36px;
+    box-shadow: var(--shadow-sm);
+  }
+  .bordas-section h4 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--red-dark);
+    margin-bottom: 18px;
+  }
+  .borda-list { display: flex; flex-direction: column; gap: 6px; }
+  .borda-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #F2E9E0;
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+  .borda-item:last-child { border-bottom: none; }
+  .borda-gratis {
+    background: #E3F5EC;
+    color: #147A49;
+    border-radius: 30px;
+    padding: 4px 16px;
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+  .borda-price { color: var(--red); font-size: 1rem; font-weight: 800; }
+
+  /* BEBIDAS */
+  .bebidas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 18px;
+  }
+  .bebida-card {
+    background: var(--card-bg);
+    border: 1px solid #E1D2BF;
+    border-radius: 24px;
+    padding: 18px 12px;
+    text-align: center;
+    transition: all 0.2s;
+  }
+  .bebida-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+    border-color: #0B7A4A;
+  }
+  .bebida-emoji { font-size: 40px; margin-bottom: 10px; display: block; }
+  .bebida-name {
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 8px;
+    line-height: 1.3;
+  }
+  .bebida-price {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #0B7A4A;
+  }
+
+  /* TAXA + PAGAMENTOS */
+  .taxa-banner {
+    background: #EEDCAB;
+    border-radius: 28px;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 42px;
+    flex-wrap: wrap;
+    border: 1px solid #e2cd91;
+  }
+  .taxa-banner .taxa-icon { font-size: 46px; }
+  .taxa-banner .taxa-text h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #5a3e00;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .taxa-banner .taxa-text p { color: #7a5500; font-size: 0.9rem; font-weight: 600; }
+  .taxa-value {
+    margin-left: auto;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.6rem;
+    font-weight: 800;
+    color: #5a3e00;
+  }
+  .pagamentos {
+    background: var(--card-bg);
+    border: 1px solid #E1D5C4;
+    border-radius: 28px;
+    padding: 24px 24px;
+    margin-top: 20px;
+    text-align: center;
+  }
+  .pagamentos p {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin-bottom: 12px;
+  }
+  .bandeiras { font-size: 1.8rem; letter-spacing: 12px; }
+
+  /* FOOTER */
+  footer {
+    background: var(--red-dark);
+    color: white;
+    text-align: center;
+    padding: 36px 24px;
+    margin-top: 56px;
+  }
+  footer p { font-size: 0.9rem; opacity: 0.85; font-weight: 600; }
+  footer strong { color: var(--gold); font-size: 1rem; }
+
+  /* RESPONSIVIDADE EXTRA (mobile perfeito) */
+  @media (max-width: 700px) {
+    .main { padding: 24px 16px 48px; }
+    .section-title { font-size: 1.7rem; }
+    .section-header { gap: 12px; margin: 36px 0 20px; }
+    .pizza-grid { grid-template-columns: 1fr; gap: 18px; }
+    .meio-card { flex-direction: column; text-align: center; padding: 24px 16px; }
+    .meio-prices { margin-left: auto; margin-right: auto; }
+    .meio-icon { font-size: 48px; }
+    .taxa-banner { flex-direction: column; text-align: center; gap: 16px; }
+    .taxa-value { margin-left: 0; }
+    .nav a { padding: 12px 16px; font-size: 0.75rem; }
+    .adicional-item { padding: 10px 16px; font-size: 0.85rem; }
+    .bordas-section { padding: 18px 20px; }
+    .hero-icon { width: 56px; height: 56px; font-size: 28px; }
+    .price-tag .price { font-size: 0.98rem; }
+    .bebidas-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  }
+
+  @media (max-width: 480px) {
+    .badge { font-size: 0.7rem; padding: 4px 14px; }
+    .hero-badges { gap: 8px; }
+    .size-pill { padding: 4px 12px; font-size: 0.75rem; }
+    .pizza-name { font-size: 1rem; }
+    .price-tag .price { font-size: 0.9rem; }
+    .hero h1 { font-size: 1.9rem; }
+    .meio-info h3 { font-size: 1.3rem; }
+    .taxa-value { font-size: 2rem; }
+  }
+
+  /* melhora clique dos links do nav no mobile */
+  .nav a:active { background: rgba(192,57,43,0.08); }
+
+  /* scroll reveal suave */
+  .pizza-card, .bebida-card, .adicional-item { will-change: transform; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-logo">
+    <div class="hero-icon">🍕</div>
+  </div>
+  <h1>Pizzaria <span>Ponto Certo</span></h1>
+  <p class="hero-sub">Delivery • Qualidade Garantida</p>
+  <a class="hero-instagram" href="#">📸 @pizzaria_ponttocerto</a>
+  <div class="hero-badges">
+    <span class="badge">G • 12 Fatias</span>
+    <span class="badge">P • 4 Fatias</span>
+    <span class="badge red">Taxa de entrega R$ 2,00</span>
+    <span class="badge red">Aceitamos todas as bandeiras</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#pizzas-salgadas">🍕 Salgadas</a>
+  <a href="#pizzas-doces">🍫 Doces</a>
+  <a href="#meio-a-meio">½ Meio a Meio</a>
+  <a href="#adicionais">➕ Adicionais</a>
+  <a href="#bebidas">🥤 Bebidas</a>
+</nav>
+
+<main class="main">
+
+  <!-- PIZZAS SALGADAS -->
+  <div id="pizzas-salgadas">
+    <div class="section-header">
+      <div class="section-icon">🍕</div>
+      <div>
+        <div class="section-title">Pizzas Salgadas</div>
+        <div class="section-subtitle">Massa artesanal • Ingredientes frescos</div>
+      </div>
+      <div class="divider"></div>
+    </div>
+
+    <div class="size-legend">
+      <div class="size-pill"><span class="tag">G</span> Grande — 12 fatias</div>
+      <div class="size-pill"><span class="tag">P</span> Pequena — 4 fatias</div>
+    </div>
+
+    <div class="pizza-grid">
+      <div class="pizza-card"><div class="pizza-name">Calabresa</div><div class="pizza-ingredients">Molho, calabresa, mussarela, cebola, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 38,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 24,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Calabresa / Catupiry</div><div class="pizza-ingredients">Molho, mussarela, calabresa, catupiry, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 41,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 24,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Calabresa / Cheddar</div><div class="pizza-ingredients">Molho, mussarela, calabresa, cheddar, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 41,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 24,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Calabresa / Barbecue</div><div class="pizza-ingredients">Molho, mussarela, calabresa, barbecue, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 41,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 24,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Caliente</div><div class="pizza-ingredients">Molho, calabresa, mussarela, cebola, pimenta, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 41,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 24,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Frango / Palmito</div><div class="pizza-ingredients">Molho, frango, mussarela, palmito, calabresa, milho, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 42,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 25,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Frango / Bacon</div><div class="pizza-ingredients">Molho, frango, mussarela, catupiry, bacon, tomate, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 49,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 26,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Frango / Catupiry</div><div class="pizza-ingredients">Molho, frango, mussarela, catupiry, milho, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 41,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 24,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Frango / Pequi</div><div class="pizza-ingredients">Molho, frango, mussarela, catupiry, cheddar, creme de pequi, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 41,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 24,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Frango Especial</div><div class="pizza-ingredients">Molho, frango, mussarela, cheddar, milho, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 41,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 24,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Frampalha</div><div class="pizza-ingredients">Molho, frango, mussarela, catupiry, batata palha, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 44,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 25,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Australiana</div><div class="pizza-ingredients">Molho, frango, mussarela, calabresa, catupiry, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 40,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 24,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Portuguesa</div><div class="pizza-ingredients">Molho, presunto, mussarela, palmito, cebola, ovo, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 40,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 24,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Presunto e Mussarela</div><div class="pizza-ingredients">Molho, presunto, mussarela, tomate, bacon, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 40,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 24,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Florentina</div><div class="pizza-ingredients">Molho, presunto, mussarela, cebola, catupiry, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 40,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 24,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Crocante</div><div class="pizza-ingredients">Molho, presunto, mussarela, bacon, milho, batata palha, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 42,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 25,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Mexicana</div><div class="pizza-ingredients">Molho, mussarela, calabresa, tomate, bacon, ovo, catupiry, cebola, alho, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 42,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 25,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Lombo Canadense</div><div class="pizza-ingredients">Molho, mussarela, lombo, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 42,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 24,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Bacon</div><div class="pizza-ingredients">Molho, mussarela, bacon, alho desidratado, cebola, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 45,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 26,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Três Queijos</div><div class="pizza-ingredients">Molho, mussarela, cheddar, catupiry, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 38,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 24,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Vegetariana</div><div class="pizza-ingredients">Molho, mussarela, tomate, milho, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 38,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 24,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Baiana</div><div class="pizza-ingredients">Molho, mussarela, calabresa, bacon, pimenta, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 38,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 24,00</span></div></div></div>
+      <div class="pizza-card"><div class="pizza-name">Brasileira</div><div class="pizza-ingredients">Molho, mussarela, tomate, bacon, milho, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 38,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 24,00</span></div></div></div>
+      <div class="pizza-card featured"><div class="pizza-name">Pizza Ponto Certo</div><div class="pizza-ingredients">Molho, presunto, mussarela, frango, catupiry, cheddar, bacon, calabresa, cebola, ovo, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 51,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 26,00</span></div></div></div>
+      <div class="pizza-card featured"><div class="pizza-name">Moda da Casa</div><div class="pizza-ingredients">Molho, presunto, mussarela, frango, calabresa, bacon, milho, orégano</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 49,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 26,00</span></div></div></div>
+    </div>
+  </div>
+
+  <!-- MEIO A MEIO -->
+  <div id="meio-a-meio">
+    <div class="section-header"><div class="section-icon">½</div><div><div class="section-title">Pizza Meio a Meio</div><div class="section-subtitle">Dois sabores do cardápio (incluindo doce)</div></div><div class="divider"></div></div>
+    <div class="meio-card"><div class="meio-icon">🍕</div><div class="meio-info"><h3>Meio a Meio</h3><p>Escolha 2 sabores do cardápio — salgado ou doce, à sua escolha!</p></div><div class="meio-prices"><div class="big-price">R$ 50,00</div><div class="small-text">Grande (G)</div><div class="big-price" style="margin-top:8px;">R$ 26,00</div><div class="small-text">Pequena (P)</div></div></div>
+  </div>
+
+  <!-- PIZZAS DOCES -->
+  <div id="pizzas-doces"><div class="section-header"><div class="section-icon">🍫</div><div><div class="section-title">Pizzas Doces</div><div class="section-subtitle">Para adoçar sua noite</div></div><div class="divider"></div></div>
+  <div class="pizza-grid">
+    <div class="pizza-card doce"><div class="pizza-name">Brigadeiro</div><div class="pizza-ingredients">Mussarela, chocolate ao leite e granulado</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 43,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 26,00</span></div></div></div>
+    <div class="pizza-card doce"><div class="pizza-name">Creme de Avelã</div><div class="pizza-ingredients">Mussarela, creme de avelã e granulado</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 43,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 26,00</span></div></div></div>
+    <div class="pizza-card doce"><div class="pizza-name">Mesclado</div><div class="pizza-ingredients">Mussarela, chocolate ao leite, chocolate branco e M&M</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 45,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 26,00</span></div></div></div>
+    <div class="pizza-card doce"><div class="pizza-name">Chocolate Branco</div><div class="pizza-ingredients">Mussarela, chocolate branco e M&M</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 43,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 26,00</span></div></div></div>
+    <div class="pizza-card doce"><div class="pizza-name">Chocobis</div><div class="pizza-ingredients">Mussarela, chocolate ao leite, chocolate bis</div><div class="pizza-prices"><div class="price-tag"><span class="size-label">Grande</span><span class="price">R$ 45,00</span></div><div class="price-tag"><span class="size-label">Pequena</span><span class="price">R$ 26,00</span></div></div></div>
+  </div></div>
+
+  <!-- ADICIONAIS -->
+  <div id="adicionais"><div class="section-header"><div class="section-icon">➕</div><div><div class="section-title">Adicionais</div><div class="section-subtitle">Personalize sua pizza</div></div><div class="divider"></div></div>
+  <div class="adicionais-grid"><div class="adicional-item"><span class="name">🧀 Mussarela</span><span class="add-price">+ R$ 12,00</span></div><div class="adicional-item"><span class="name">🌿 Palmito</span><span class="add-price">+ R$ 8,00</span></div><div class="adicional-item"><span class="name">🥓 Bacon</span><span class="add-price">+ R$ 8,00</span></div><div class="adicional-item"><span class="name">🌶️ Calabresa</span><span class="add-price">+ R$ 8,00</span></div><div class="adicional-item"><span class="name">🧅 Cebola ou Tomate</span><span class="add-price">+ R$ 5,00</span></div><div class="adicional-item"><span class="name">🥚 Ovo</span><span class="add-price">+ R$ 2,00</span></div></div>
+  <div class="bordas-section"><h4>🍕 Bordas Recheadas</h4><div class="borda-list"><div class="borda-item"><span>Catupiry</span><span class="borda-gratis">GRÁTIS</span></div><div class="borda-item"><span>Cheddar</span><span class="borda-gratis">GRÁTIS</span></div><div class="borda-item"><span>Mussarela</span><span class="borda-price">R$ 12,00</span></div><div class="borda-item"><span>Chocolate</span><span class="borda-price">R$ 10,00</span></div></div></div></div>
+
+  <!-- BEBIDAS -->
+  <div id="bebidas"><div class="section-header"><div class="section-icon">🥤</div><div><div class="section-title">Bebidas</div><div class="section-subtitle">Geladas e refrescantes</div></div><div class="divider"></div></div>
+  <div class="bebidas-grid">
+    <div class="bebida-card"><span class="bebida-emoji">🟠</span><div class="bebida-name">Fanta Laranja 2 lts</div><div class="bebida-price">R$ 12,00</div></div>
+    <div class="bebida-card"><span class="bebida-emoji">🟡</span><div class="bebida-name">Mineiro Guaraná 2 lts</div><div class="bebida-price">R$ 10,00</div></div>
+    <div class="bebida-card"><span class="bebida-emoji">🍺</span><div class="bebida-name">Cerveja Brahma 269 ml</div><div class="bebida-price">R$ 4,00</div></div>
+    <div class="bebida-card"><span class="bebida-emoji">⚫</span><div class="bebida-name">Coca-Cola 2 lts / Zero</div><div class="bebida-price">R$ 14,00</div></div>
+    <div class="bebida-card"><span class="bebida-emoji">🥤</span><div class="bebida-name">Coca-Cola 1 lt / Zero</div><div class="bebida-price">R$ 10,00</div></div>
+    <div class="bebida-card"><span class="bebida-emoji">🟡</span><div class="bebida-name">Mineiro 1,5 lts</div><div class="bebida-price">R$ 8,00</div></div>
+    <div class="bebida-card"><span class="bebida-emoji">🟤</span><div class="bebida-name">Mineiro Lata 350 ml</div><div class="bebida-price">R$ 5,00</div></div>
+    <div class="bebida-card"><span class="bebida-emoji">🥫</span><div class="bebida-name">Coca-Cola Lata 350 ml / Zero</div><div class="bebida-price">R$ 6,00</div></div>
+    <div class="bebida-card"><span class="bebida-emoji">🧃</span><div class="bebida-name">Suco Del Valle 1,5 lts</div><div class="bebida-price">R$ 9,00</div></div>
+    <div class="bebida-card"><span class="bebida-emoji">💧</span><div class="bebida-name">Água com Gás 500 ml</div><div class="bebida-price">R$ 4,00</div></div>
+  </div>
+  <div class="taxa-banner"><div class="taxa-icon">🛵</div><div class="taxa-text"><h3>Taxa de Entrega</h3><p>Delivery rápido até você!</p></div><div class="taxa-value">R$ 2,00</div></div>
+  <div class="pagamentos"><p>💳 Aceitamos todas as bandeiras</p><div class="bandeiras">💳 🏦 📱</div><p style="margin-top:10px; font-size:0.8rem;">Débito • Crédito • Pix</p></div></div>
+</main>
+<footer><p><strong>Pizzaria Ponto Certo</strong></p><p>📸 @pizzaria_ponttocerto &nbsp;•&nbsp; 🛵 Taxa de entrega: R$ 2,00</p><p style="margin-top:8px;">Feito com ❤️ e muito queijo 🧀</p></footer>
+<script>
+  const navLinks = document.querySelectorAll('.nav a');
+  const sections = document.querySelectorAll('[id]');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 90) current = s.id; });
+    navLinks.forEach(a => { a.classList.toggle('active', a.getAttribute('href') === '#' + current); });
+  });
+</script>
+</body>
+</html>
